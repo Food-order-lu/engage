@@ -1,31 +1,29 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import Motion from '@/components/Motion';
+import { site } from '@/lib/site';
+import './globals.css';
+
+const manrope = localFont({
+  src: '../fonts/manrope-latin-wght-normal.woff2',
+  weight: '200 800',
+  variable: '--manrope',
+  fallback: ['Arial', 'sans-serif'],
+});
+
+const description = 'Engage représente les associations, entreprises et institutions en porte-à-porte et en rue, au Luxembourg et dans la Grande Région, en cinq langues.';
 
 export const metadata: Metadata = {
-  title: "Engage | Face-to-Face Marketing Agency",
-  description: "Engage - La plus grande agence de marketing face-to-face. Nous travaillons en porte-à-porte avec des associations pour créer un impact réel.",
-  keywords: "marketing, face-to-face, porte à porte, associations, Luxembourg, recrutement, emploi",
-  openGraph: {
-    title: "Engage | Face-to-Face Marketing",
-    description: "Nous engageons pour inspirer. Rejoignez notre équipe de marketing terrain.",
-    type: "website",
-  },
+  metadataBase: new URL(site.url),
+  title: 'Engage | Marketing en face à face au Luxembourg',
+  description,
+  openGraph: { title: 'Engage | Marketing en face à face', description, type: 'website', locale: 'fr_LU' },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body>
-        {children}
-      </body>
+    <html lang="fr" className={manrope.variable}>
+      <body>{children}<Motion /></body>
     </html>
   );
 }
