@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="flow">
         <section className="hero">
           <div className="wrap rise">
             <h1>Nous portons votre message, porte après porte</h1>

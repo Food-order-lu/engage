@@ -50,7 +50,7 @@ a:hover > .arrow, .btn:hover .arrow { transform: translateX(6px); }
 .menu .burger i:nth-of-type(2) { transform: translateY(-4.25px) rotate(-45deg); }
 
 /* Accueil */
-.hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: min(100svh, 1000px); padding-top: clamp(112px, 15vh, 160px); overflow: hidden; background: linear-gradient(#0b1625, #0f2f3f 45%, #1a6468 82%); color: #fff; }
+.hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: min(100svh, 1000px); padding-top: clamp(112px, 15vh, 160px); overflow: clip; background: linear-gradient(#0b1625, #0f2f3f 45%, #1a6468 82%); color: #fff; }
 .hero h1 { max-width: 13.5em; }
 .hero p { max-width: 37em; margin-top: 20px; font-size: clamp(17px, 1.35vw, 19px); color: #d6e6e6; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -209,6 +209,47 @@ form .btn { justify-self: start; }
 .foot address span { padding-top: 6px; }
 .foot a:hover { color: var(--mint); }
 .legal { grid-column: 1 / -1; display: flex; justify-content: space-between; padding-top: 22px; border-top: 1px solid #ffffff2b; }
+
+/* Accueil : les sections s'enchaînent au rythme du défilement.
+   Lié au scroll par CSS seul ; sans prise en charge, la page reste simplement fixe. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .flow { --lap: clamp(32px, 5vw, 72px); }
+    .flow > * { position: relative; }
+    .flow > :not(:last-child) { padding-bottom: calc(clamp(68px, 9vw, 132px) + var(--lap)); }
+    .flow > .hero { padding-bottom: calc(var(--lap) * .7); box-shadow: inset 0 calc(-1 * var(--lap)) #0f2532; view-timeline: --hero; }
+
+    /* La section claire monte par-dessus la précédente, puis ses coins s'aplatissent */
+    .flow > * + * { margin-top: calc(-1 * var(--lap)); background-color: #fff; border-radius: var(--lap) var(--lap) 0 0; animation: flatten linear both; animation-timeline: view(); animation-range: cover 25% cover 55%; }
+    .flow > .closing { overflow: clip; }
+
+    /* La section colorée s'ouvre jusqu'à occuper toute la largeur */
+    .flow > .refusal, .flow > .night { margin-top: 0; border-radius: 0; animation-name: unfold; animation-range: entry 0% cover 42%; }
+    .flow > .refusal { background-color: var(--teal); }
+    .flow > .night { background-color: var(--night); }
+
+    /* La rue et le titre s'éloignent à deux vitesses */
+    .hero > .wrap { animation: leave linear both; animation-timeline: --hero; animation-range: exit 20% exit 80%; }
+    .hero > .street { animation: sink linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+
+    /* Les contenus arrivent puis s'effacent un par un */
+    .flow > .band > .wrap > h2, .flow .lead > *, .flow .rows > a, .flow .refusal .wrap > *, .flow .ten, .flow .three > *, .flow .track > li, .flow .closing span {
+      animation: arrive linear backwards, fade linear forwards; animation-timeline: view(); animation-range: entry 0% cover 32%, exit -90px exit 100%;
+    }
+    .flow .three > :nth-child(2), .flow .track > :nth-child(2) { animation-range: entry 0% cover 36%, exit -90px exit 100%; }
+    .flow .three > :nth-child(3), .flow .track > :nth-child(3) { animation-range: entry 0% cover 40%, exit -90px exit 100%; }
+    .flow .track > :nth-child(4) { animation-range: entry 0% cover 44%, exit -90px exit 100%; }
+    .flow .refusal .wrap > * { animation-range: entry 0% cover 32%, exit 45% exit 100%; }
+    .flow .hero .pause { bottom: calc(var(--lap) + 12px); }
+    .flow .closing span { animation: arrive linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes flatten { to { border-radius: 0; } }
+@keyframes unfold { from { clip-path: inset(0 calc(var(--pad) * .7) round 72px); } to { clip-path: inset(0 0px round 0px); } }
+@keyframes leave { to { opacity: 0; transform: translateY(150px); } }
+@keyframes sink { to { transform: translateY(90px); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(80px); } }
+@keyframes fade { to { opacity: 0; transform: translateY(-30px); } }
 
 @media (max-width: 900px) {
   .burger { display: block; }
