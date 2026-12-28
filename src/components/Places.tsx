@@ -44,11 +44,11 @@ const Fair = () => (
     <path d="M0 262h400v38H0z" fill="#3f8f82" />
     <path d="M62 132h8v132h-8zM250 132h8v132h-8z" fill="#0b1625" />
     <path d="M70 138h180v90H70z" fill="#0c5f58" />
-    <Person x={158} y={291} coat="#0b1625" skin="#e6b99c" hair="#5b2f22" team />
+    <Person x={158} y={284} coat="#0b1625" skin="#e6b99c" hair="#5b2f22" team />
     <path d="M160 76L276 126H44z" fill="#fff" /><path d="M160 76L276 126h-64z" fill="#dfeeea" />
     {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${44 + i * 38.7} 126h38.7v12q-19 20-38.7 0z`} fill={i % 2 ? '#fff' : '#109485'} />)}
-    <path d="M54 208h212v12H54z" fill="#ffe3b0" /><path d="M62 220h196v48H62z" fill="#0b1625" />
-    <text x="160" y="252" textAnchor="middle" fontSize="25" fontWeight="800" letterSpacing="-.8" fill="#fff">Engage<tspan fill="#2BC0A8">.</tspan></text>
+    <path d="M54 208h212v12H54z" fill="#ffe3b0" /><path d="M62 220h196v66H62z" fill="#0b1625" />
+    <text x="160" y="261" textAnchor="middle" fontSize="25" fontWeight="800" letterSpacing="-.8" fill="#fff">Engage<tspan fill="#2BC0A8">.</tspan></text>
     <Person x={306} y={280} coat="#d9674f" skin="#8a5a44" hair="#16161f" flip />
     <Person x={362} y={286} coat="#f1ece0" skin="#e0ac8c" hair="#a8743c" flip />
   </svg>
