@@ -19,12 +19,12 @@ export const audiences = [
   {
     title: 'Associations et ONG',
     text: 'Nous recrutons des donateurs réguliers, qui donnent parce qu’ils ont compris votre cause.',
-    offers: ['Recrutement de donateurs mensuels en porte-à-porte ou en rue', 'Campagnes de sensibilisation', 'Discours construit avec vos mots, vos valeurs et vos limites'],
+    offers: ['Recrutement de donateurs mensuels en porte-à-porte, sur des événements ou en rue', 'Campagnes de sensibilisation', 'Discours construit avec vos mots, vos valeurs et vos limites'],
   },
   {
     title: 'Entreprises',
     text: 'Nous présentons vos offres aux particuliers et aux commerces, quand elles s’expliquent mieux de vive voix.',
-    offers: ['Prospection terrain auprès des particuliers', 'Visites de commerçants et de PME', 'Présentation de produits, services et abonnements'],
+    offers: ['Prospection terrain auprès des particuliers', 'Visites de commerçants et de PME', 'Animation de votre stand sur les salons et événements'],
   },
   {
     title: 'Institutions',

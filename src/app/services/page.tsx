@@ -1,14 +1,15 @@
 import { Closing, Page, Track } from '@/components/Sections';
+import Places from '@/components/Places';
 import { audiences, complaints, steps } from '@/lib/site';
 
 export const metadata = {
   title: 'Services | Engage',
-  description: 'Porte-à-porte, rue et prospection terrain pour les associations, les entreprises et les institutions au Luxembourg.',
+  description: 'Porte-à-porte, événements, rue et prospection terrain pour les associations, les entreprises et les institutions au Luxembourg.',
 };
 
 export default function ServicesPage() {
   return (
-    <Page current="/services" title="Des équipes formées à votre message" intro="Porte-à-porte, rue ou visite de commerces : nous choisissons l’approche selon le public que vous voulez rencontrer.">
+    <Page current="/services" title="Des équipes formées à votre message" intro="Porte-à-porte, événements, rue ou visite de commerces : nous choisissons l’approche selon le public que vous voulez rencontrer.">
       <section className="band">
         <div className="wrap offers">
           {audiences.map((a) => (
@@ -19,6 +20,7 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
+      <Places />
       <section className="band night">
         <div className="wrap"><h2>Comment se déroule une campagne</h2><Track items={steps} /></div>
       </section>

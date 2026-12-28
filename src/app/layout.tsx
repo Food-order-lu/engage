@@ -11,7 +11,7 @@ const manrope = localFont({
   fallback: ['Arial', 'sans-serif'],
 });
 
-const description = 'Engage représente les associations, entreprises et institutions en porte-à-porte et en rue, au Luxembourg et dans la Grande Région, en cinq langues.';
+const description = 'Engage représente les associations, entreprises et institutions en porte-à-porte, sur les événements et en rue, au Luxembourg et dans la Grande Région, en cinq langues.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

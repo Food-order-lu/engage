@@ -79,6 +79,19 @@ a:hover > .arrow, .btn:hover .arrow { transform: translateX(6px); }
 .rows .arrow { width: 32px; color: var(--teal); }
 .rows a:hover { color: var(--teal); padding-left: 18px; }
 
+/* Lieux de rencontre */
+.places { background: #dcf2ec; }
+.places ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 28px; }
+.places svg { display: block; width: 100%; height: auto; border-radius: 24px; }
+.places h3 { margin-top: 22px; font-size: 27px; letter-spacing: -.025em; }
+.places p { margin-top: 6px; color: var(--soft); }
+.swing { transform-origin: 212px 0; transform: scaleX(.14); transition: transform .8s var(--ease); }
+.places li:hover .swing { transform: scaleX(.3); }
+.places .play .swing { animation: ajar 1.3s .5s var(--ease) backwards; }
+@keyframes ajar { from { transform: scaleX(1); } }
+.sway { transform-origin: 200px 0; animation: sway 3.4s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: scaleY(.9) skewX(-1.5deg); } to { transform: scaleY(1.07) skewX(1.5deg); } }
+
 /* Oui / non */
 .refusal { background: var(--teal); color: #fff; }
 .refusal .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px 8%; align-items: center; }
@@ -221,6 +234,7 @@ form .btn { justify-self: start; }
 
     /* La section claire monte par-dessus la précédente, puis ses coins s'aplatissent */
     .flow > * + * { margin-top: calc(-1 * var(--lap)); background-color: #fff; border-radius: var(--lap) var(--lap) 0 0; animation: flatten linear both; animation-timeline: view(); animation-range: cover 25% cover 55%; }
+    .flow > .places { background-color: #dcf2ec; }
     .flow > .closing { overflow: clip; }
 
     /* La section colorée s'ouvre jusqu'à occuper toute la largeur */
@@ -233,11 +247,11 @@ form .btn { justify-self: start; }
     .hero > .street { animation: sink linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
 
     /* Les contenus arrivent puis s'effacent un par un */
-    .flow > .band > .wrap > h2, .flow .lead > *, .flow .rows > a, .flow .refusal .wrap > *, .flow .ten, .flow .three > *, .flow .track > li, .flow .closing span {
+    .flow > .band > .wrap > h2, .flow .lead > *, .flow .rows > a, .flow .places li, .flow .refusal .wrap > *, .flow .ten, .flow .three > *, .flow .track > li, .flow .closing span {
       animation: arrive linear backwards, fade linear forwards; animation-timeline: view(); animation-range: entry 0% cover 32%, exit -90px exit 100%;
     }
-    .flow .three > :nth-child(2), .flow .track > :nth-child(2) { animation-range: entry 0% cover 36%, exit -90px exit 100%; }
-    .flow .three > :nth-child(3), .flow .track > :nth-child(3) { animation-range: entry 0% cover 40%, exit -90px exit 100%; }
+    .flow .three > :nth-child(2), .flow .places li:nth-child(2), .flow .track > :nth-child(2) { animation-range: entry 0% cover 36%, exit -90px exit 100%; }
+    .flow .three > :nth-child(3), .flow .places li:nth-child(3), .flow .track > :nth-child(3) { animation-range: entry 0% cover 40%, exit -90px exit 100%; }
     .flow .track > :nth-child(4) { animation-range: entry 0% cover 44%, exit -90px exit 100%; }
     .flow .refusal .wrap > * { animation-range: entry 0% cover 32%, exit 45% exit 100%; }
     .flow .hero .pause { bottom: calc(var(--lap) + 12px); }
@@ -270,7 +284,7 @@ form .btn { justify-self: start; }
   .day li::before, .day li:nth-child(n)::before { top: 5px; bottom: auto; left: 0; right: auto; }
 }
 @media (max-width: 700px) {
-  .lead, .three, .offers article, .why, .contact, .closing, form { grid-template-columns: 1fr; }
+  .lead, .three, .places ul, .offers article, .why, .contact, .closing, form { grid-template-columns: 1fr; }
   .rows a { grid-template-columns: 1fr auto; }
   .rows p { grid-area: 2 / 1; }
   .rows .arrow { grid-area: 1 / 2; }
