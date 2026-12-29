@@ -21,7 +21,7 @@ export default function ServicesPage() {
         </div>
       </section>
       <Places />
-      <section className="band night">
+      <section className="band steps">
         <div className="wrap"><h2>Comment se déroule une campagne</h2><Track items={steps} /></div>
       </section>
       <section className="band">

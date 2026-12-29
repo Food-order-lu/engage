@@ -14,9 +14,7 @@ export function Page({ current, title, intro, children }: { current: string; tit
       <Navbar current={current} />
       <main>
         <section className="pagehead">
-          <div className="wrap rise"><h1>{title}</h1><p>{intro}</p></div>
-          <svg className="ground" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20H1200" /></svg>
-          <i className="walker" aria-hidden="true" />
+          <div className="wrap"><h1>{title}</h1><p>{intro}</p></div>
         </section>
         {children}
       </main>
@@ -25,10 +23,10 @@ export function Page({ current, title, intro, children }: { current: string; tit
   );
 }
 
-/** Étapes reliées par une ligne que le point parcourt. */
+/** Étapes reliées par une ligne. */
 export function Track({ items }: { items: { title: string; text: string }[] }) {
   return (
-    <ol className="track" data-view>
+    <ol className="track">
       {items.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}
     </ol>
   );
@@ -42,8 +40,8 @@ export function Quality() {
           <h2>Une bonne moyenne d’équipe peut cacher un vrai problème</h2>
           <p>Neuf personnes travaillent avec rigueur, la dixième force la main. La première semaine, la moyenne reste bonne. Les plaintes arrivent plus tard, et c’est votre image qui en souffre.</p>
         </div>
-        <div className="ten" data-view role="img" aria-label="Dix points alignés : neuf verts et un rouge, entouré.">
-          {Array.from({ length: 10 }, (_, i) => <i key={i} />)}<b />
+        <div className="ten" role="img" aria-label="Dix points alignés : neuf pleins et un rouge, entouré.">
+          {Array.from({ length: 10 }, (_, i) => <i key={i} />)}
         </div>
         <div className="three">
           <div><h3>Des écoutes sur le terrain</h3><p>Nous accompagnons chaque recruteur et notons ses échanges sur une grille.</p></div>
@@ -60,7 +58,7 @@ export function Day() {
     <section className="band day">
       <div className="wrap">
         <h2>Une journée sur le terrain</h2>
-        <ol data-view>
+        <ol>
           {day.map((d) => (
             <li key={d.time} style={{ '--at': `${d.at}%` } as React.CSSProperties}>
               <time>{d.time}</time><h3>{d.title}</h3><p>{d.text}</p>

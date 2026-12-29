@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
-import Motion from '@/components/Motion';
+import Behaviour from '@/components/Behaviour';
 import { site } from '@/lib/site';
 import './globals.css';
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" className={manrope.variable}>
-      <body>{children}<Motion /></body>
+      <body>{children}<Behaviour /></body>
     </html>
   );
 }

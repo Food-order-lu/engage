@@ -2,9 +2,9 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import { initSite } from '@/lib/motion';
+import { initSite } from '@/lib/behaviour';
 
-export default function Motion() {
+export default function Behaviour() {
   const path = usePathname();
   useEffect(() => initSite(document), [path]);
   return null;
