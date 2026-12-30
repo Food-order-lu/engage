@@ -39,10 +39,10 @@ export const audiences = [
 ];
 
 export const steps = [
-  { title: 'Cadrage', text: 'Vos objectifs, votre public, vos éléments de langage et vos lignes rouges.' },
-  { title: 'Formation', text: 'L’équipe étudie votre cause ou votre offre, puis s’exerce en mises en situation.' },
-  { title: 'Terrain', text: 'Briefing et débriefing chaque jour, écoutes régulières de chaque recruteur.' },
-  { title: 'Reporting', text: 'Chaque lundi, les résultats détaillés par recruteur et les ajustements proposés.' },
+  { title: 'Cadrage', text: 'Nous définissons ensemble vos objectifs, votre public, vos éléments de langage et les messages à exclure.' },
+  { title: 'Formation', text: 'L’équipe étudie votre cause ou votre offre, puis s’exerce en mises en situation avant toute intervention.' },
+  { title: 'Terrain', text: 'Chaque journée commence par un briefing et se termine par un débriefing. Chaque recruteur est écouté régulièrement.' },
+  { title: 'Reporting', text: 'Chaque lundi, vous recevez les résultats détaillés par recruteur et les ajustements proposés.' },
 ];
 
 export const report = [
@@ -52,10 +52,10 @@ export const report = [
 ];
 
 export const complaints = [
-  { title: 'Réception', text: 'Un interlocuteur unique reçoit la remarque.' },
-  { title: 'Vérification', text: 'Nous contrôlons les faits : le lieu, l’heure, le dossier.' },
-  { title: 'Entretien', text: 'Nous recevons le recruteur concerné.' },
-  { title: 'Compte rendu', text: 'Vous recevez une réponse écrite sous 24 à 48 heures.' },
+  { when: 'Dès le signalement', title: 'Réception', text: 'Un interlocuteur unique reçoit la remarque.' },
+  { when: 'Sous 12 h', title: 'Vérification', text: 'Nous contrôlons les faits : le lieu, l’heure, le dossier.' },
+  { when: 'Sous 24 h', title: 'Entretien', text: 'Nous recevons le recruteur concerné.' },
+  { when: 'Sous 48 h', title: 'Compte rendu', text: 'Vous recevez une réponse écrite et les mesures prises.' },
 ];
 
 export const day = [

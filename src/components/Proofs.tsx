@@ -1,11 +1,11 @@
 import { mapHeight, mapPaths, towns } from '@/lib/map';
-import { greetings, zones } from '@/lib/site';
+import { complaints, zones } from '@/lib/site';
 
 export default function Proofs() {
   return (
     <section className="band">
       <div className="wrap">
-        <h2 data-in>Un cadre clair, un terrain que nous connaissons</h2>
+        <h2 data-title>Un cadre clair, un terrain que nous connaissons</h2>
         <div className="bento">
           <article className="card map" data-tabs data-in>
             <div>
@@ -26,7 +26,7 @@ export default function Proofs() {
               })}
             </svg>
           </article>
-          <article className="card frame" data-in>
+          <article className="card frame" data-spot data-in>
             <h3>Prévu pour chaque campagne de dons</h3>
             <dl>
               <div><dt>Données personnelles</dt><dd>Un contrat dédié fixe le rôle de chacun, selon le RGPD.</dd></div>
@@ -34,13 +34,9 @@ export default function Proofs() {
               <div><dt>Éthique</dt><dd>La charte RE-EF est notre référence pour les dons en Belgique.</dd></div>
             </dl>
           </article>
-          <article className="card reply" data-in>
-            <strong>24 à 48 h</strong>
-            <p>C’est le délai dans lequel vous recevez un compte rendu écrit après une plainte.</p>
-          </article>
-          <article className="card langs" data-in>
-            <h3>Une équipe, cinq langues</h3>
-            <ul>{greetings.map((g) => <li key={g.code}><b lang={g.code}>{g.hello}</b><span>{g.lang}</span></li>)}</ul>
+          <article className="card reply" data-spot data-in>
+            <div><strong>Sous 48 h</strong><p>Toute plainte reçoit un compte rendu écrit.</p></div>
+            <ol>{complaints.map((c) => <li key={c.title}><b>{c.when}</b>{c.title}</li>)}</ol>
           </article>
         </div>
       </div>

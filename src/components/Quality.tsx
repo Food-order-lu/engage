@@ -14,7 +14,7 @@ export default function Quality() {
     <section className="band soft">
       <div className="wrap">
         <div className="lead">
-          <h2 data-in>Une bonne moyenne d’équipe peut cacher un vrai problème</h2>
+          <h2 data-title>Une bonne moyenne d’équipe peut cacher un vrai problème</h2>
           <p data-in>C’est pourquoi nous suivons chaque recruteur individuellement, avec des écoutes notées sur le terrain et un point chaque semaine.</p>
         </div>
         <div className="card board" data-tabs data-in>

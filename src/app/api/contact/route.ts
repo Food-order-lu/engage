@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   if (!data || (kind !== 'contact' && kind !== 'candidature')) return fail('Formulaire invalide.', 400);
   if (data.get('website')) return Response.json({ ok: true }); // piège à robots
 
-  const value = (name: string) => String(data.get(name) ?? '').trim().slice(0, name === 'Message' ? 5000 : 200);
+  const value = (name: string) => data.getAll(name).map(String).join(', ').trim().slice(0, name === 'Message' ? 5000 : 200);
   if (required[kind].some((name) => !value(name))) return fail('Complétez les champs obligatoires.', 400);
   const email = value('E-mail');
   if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return fail('L’adresse e-mail n’est pas valide.', 400);

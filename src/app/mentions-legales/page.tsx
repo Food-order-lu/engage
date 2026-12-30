@@ -8,7 +8,7 @@ const Todo = () => <mark>À compléter</mark>;
 export default function LegalPage() {
   return (
     <Page title="Mentions légales">
-      <section className="band first">
+      <section className="band">
         <div className="wrap text">
           <h2>Éditeur du site</h2>
           <dl>

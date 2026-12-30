@@ -1,4 +1,4 @@
-import Form from '@/components/Form';
+import Form, { Field } from '@/components/Form';
 import { Page } from '@/components/Sections';
 import { site } from '@/lib/site';
 
@@ -10,7 +10,7 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <Page current="/contact" title="Parlons de votre projet" intro="Dites-nous qui vous voulez rencontrer et ce que vous voulez leur dire.">
-      <section className="band first">
+      <section className="band">
         <div className="wrap split">
           <dl className="coords">
             <div><dt>E-mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
@@ -18,14 +18,14 @@ export default function ContactPage() {
             <div><dt>Adresse</dt><dd>{site.street}<br />{site.city}</dd></div>
           </dl>
           <Form kind="contact" button="Envoyer le message">
-            <label htmlFor="c-name">Nom<input id="c-name" name="Nom" autoComplete="name" required maxLength={200} /></label>
-            <label htmlFor="c-org">Organisation<input id="c-org" name="Organisation" autoComplete="organization" maxLength={200} /></label>
-            <label htmlFor="c-mail">E-mail<input id="c-mail" name="E-mail" type="email" autoComplete="email" required maxLength={200} /></label>
-            <label htmlFor="c-phone">Téléphone<input id="c-phone" name="Téléphone" type="tel" autoComplete="tel" maxLength={200} /></label>
-            <label className="full" htmlFor="c-kind">Vous êtes
-              <select id="c-kind" name="Profil"><option>Une association ou une ONG</option><option>Une entreprise</option><option>Une institution</option><option>Autre</option></select>
-            </label>
-            <label className="full" htmlFor="c-msg">Votre projet<textarea id="c-msg" name="Message" rows={5} required maxLength={5000} /></label>
+            <Field id="c-name" label="Nom" name="Nom" autoComplete="name" required />
+            <Field id="c-org" label="Organisation" name="Organisation" autoComplete="organization" />
+            <Field id="c-mail" label="E-mail" name="E-mail" type="email" autoComplete="email" required />
+            <Field id="c-phone" label="Téléphone" name="Téléphone" type="tel" autoComplete="tel" />
+            <fieldset className="full"><legend>Vous êtes</legend><div className="pills">
+              {['Association ou ONG', 'Entreprise', 'Institution', 'Autre'].map((v, i) => <label key={v}><input type="radio" name="Profil" value={v} defaultChecked={i === 0} /><span>{v}</span></label>)}
+            </div></fieldset>
+            <Field id="c-msg" label="Votre projet" name="Message" rows={5} wide required />
           </Form>
         </div>
       </section>

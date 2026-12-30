@@ -6,7 +6,7 @@ export const metadata = { title: 'Confidentialité et RGPD | Engage', robots: { 
 export default function PrivacyPage() {
   return (
     <Page title="Confidentialité et RGPD" intro="Ce que nous faisons des données que vous nous confiez sur ce site.">
-      <section className="band first">
+      <section className="band">
         <div className="wrap text">
           <h2>Responsable du traitement</h2>
           <p>Engage, <mark>dénomination et siège à compléter</mark>. Pour toute question : <a href={`mailto:${site.email}`}>{site.email}</a>.</p>

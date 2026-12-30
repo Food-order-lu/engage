@@ -1,4 +1,4 @@
-import { Closing, Page, Track } from '@/components/Sections';
+import { Closing, Page } from '@/components/Sections';
 import { audiences, complaints, report } from '@/lib/site';
 
 export const metadata = {
@@ -8,8 +8,8 @@ export const metadata = {
 
 export default function ServicesPage() {
   return (
-    <Page current="/services" title="Des équipes formées à votre message" intro="Porte-à-porte, événements, rue ou visite de commerces : nous choisissons l’approche selon le public que vous voulez rencontrer.">
-      <section className="band first">
+    <Page current="/services" title="Des équipes formées à votre message" intro="Porte-à-porte, événements, rue ou visite de commerces : nous choisissons l’approche selon le public que vous voulez rencontrer.">
+      <section className="band">
         <div className="wrap offers">
           {audiences.map((a) => (
             <article key={a.title} data-in>
@@ -21,17 +21,17 @@ export default function ServicesPage() {
       </section>
       <section className="band soft">
         <div className="wrap">
-          <h2 data-in>Votre rapport, chaque lundi</h2>
-          <ul className="trio">{report.map((r) => <li key={r.title} className="card" data-in><h3>{r.title}</h3><p>{r.text}</p></li>)}</ul>
+          <h2 data-title>Votre rapport, chaque lundi</h2>
+          <ul className="trio">{report.map((r) => <li key={r.title} className="card" data-spot data-in><h3>{r.title}</h3><p>{r.text}</p></li>)}</ul>
         </div>
       </section>
       <section className="band">
         <div className="wrap">
           <div className="lead">
-            <h2 data-in>Le traitement d’une plainte</h2>
+            <h2 data-title>Le traitement d’une plainte</h2>
             <p data-in>Aucune équipe n’est à l’abri d’un malentendu. La différence se fait dans la réponse, et chaque heure compte.</p>
           </div>
-          <Track items={complaints} />
+          <ol className="relay">{complaints.map((c) => <li key={c.title} data-in><b>{c.when}</b><h3>{c.title}</h3><p>{c.text}</p></li>)}</ol>
         </div>
       </section>
       <Closing />

@@ -3,7 +3,7 @@ import { legal, nav, site } from '@/lib/site';
 
 export default function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot" data-dark>
       <div className="wrap">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
