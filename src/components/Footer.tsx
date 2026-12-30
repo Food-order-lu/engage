@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { nav, site } from '@/lib/site';
+import { legal, nav, site } from '@/lib/site';
 
 export default function Footer() {
   return (
@@ -17,7 +17,8 @@ export default function Footer() {
           <span>{site.street}<br />{site.city}</span>
         </address>
         <div className="legal">
-          <span>© {new Date().getFullYear()} Engage Marketing</span>
+          <span>© {new Date().getFullYear()} Engage.</span>
+          {legal.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
           <a href={site.linkedin}>LinkedIn</a>
         </div>
       </div>

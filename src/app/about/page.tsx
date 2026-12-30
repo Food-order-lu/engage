@@ -1,38 +1,38 @@
-import { Closing, Page, Quality } from '@/components/Sections';
-import { greetings } from '@/lib/site';
+import { Closing, Page } from '@/components/Sections';
 
 export const metadata = {
   title: 'À propos | Engage',
-  description: 'Une équipe de terrain au Luxembourg, qui parle cinq langues et suit chaque recruteur individuellement.',
+  description: 'Une équipe de terrain au Luxembourg : dix recruteurs, quatre encadrants et cinq langues.',
 };
+
+const roles = [
+  { title: 'Direction de projet', text: 'Pilote la campagne et reste votre interlocuteur, du cadrage au rapport du lundi.' },
+  { title: 'Terrain et formation', text: 'Forme les recruteurs, les accompagne et les écoute en situation réelle.' },
+  { title: 'Coordination', text: 'Planifie les secteurs, organise la logistique et anime les briefings.' },
+  { title: 'Qualité et administration', text: 'Vérifie que chaque dossier est complet et veille au respect des règles.' },
+];
 
 export default function AboutPage() {
   return (
     <Page current="/about" title="Une équipe de terrain, au Luxembourg" intro="Nous représentons des associations, des entreprises et des institutions auprès du public, avec leurs mots et leurs valeurs.">
-      <section className="band">
-        <div className="wrap why">
-          <h2>Pourquoi le <span className="keep">face-à-face</span> marche encore</h2>
-          <div>
-            <p>Les boîtes mail débordent, les publicités défilent sans qu’on les voie et les appels inconnus restent sans réponse.</p>
-            <p>Une vraie conversation reste rare. Quelqu’un prend le temps d’expliquer, écoute une objection et répond honnêtement. C’est ce qui crée la confiance, et la confiance crée l’engagement.</p>
+      <section className="band first">
+        <div className="wrap split">
+          <h2 data-in>Pourquoi le <span className="keep">face-à-face</span> reste efficace</h2>
+          <div className="prose" data-in>
+            <p>Les boîtes mail débordent, les publicités défilent sans être vues et les appels inconnus restent sans réponse.</p>
+            <p>Une vraie conversation reste rare. Une personne prend le temps d’expliquer, écoute une objection et répond honnêtement. C’est ce qui crée la confiance, et la confiance crée l’engagement.</p>
           </div>
-          <dl>
-            <div><dt>10</dt><dd>recruteurs sur le terrain</dd></div>
-            <div><dt>4</dt><dd>encadrants à leurs côtés</dd></div>
-            <div><dt>5</dt><dd>langues parlées dans l’équipe</dd></div>
-          </dl>
         </div>
       </section>
-      <section className="band langs">
+      <section className="band soft">
         <div className="wrap">
           <div className="lead">
-            <h2>Une même rue peut parler cinq langues</h2>
-            <p>Quand on s’adresse à quelqu’un dans sa langue, la méfiance baisse et l’explication devient plus précise. La personne décide en ayant bien compris.</p>
+            <h2 data-in>Dix recruteurs, quatre encadrants</h2>
+            <p data-in>L’encadrement travaille sur le terrain, à côté des recruteurs. Chaque responsable a un rôle précis dans votre campagne.</p>
           </div>
-          <ul>{greetings.map((g) => <li key={g.code}><b lang={g.code}>{g.hello}</b><span>{g.lang}</span></li>)}</ul>
+          <ul className="quad">{roles.map((r) => <li key={r.title} className="card" data-in><h3>{r.title}</h3><p>{r.text}</p></li>)}</ul>
         </div>
       </section>
-      <Quality />
       <Closing />
     </Page>
   );

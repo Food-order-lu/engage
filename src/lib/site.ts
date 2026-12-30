@@ -15,6 +15,11 @@ export const nav = [
   { href: '/contact', label: 'Contact' },
 ];
 
+export const legal = [
+  { href: '/mentions-legales', label: 'Mentions légales' },
+  { href: '/confidentialite', label: 'Confidentialité et RGPD' },
+];
+
 export const audiences = [
   {
     title: 'Associations et ONG',
@@ -34,26 +39,31 @@ export const audiences = [
 ];
 
 export const steps = [
-  { title: 'Échange', text: 'Nous parlons de vos objectifs, de votre public et de ce qu’il ne faut jamais dire.' },
-  { title: 'Préparation', text: 'L’équipe apprend votre cause ou votre offre et s’entraîne avant la première porte.' },
-  { title: 'Terrain', text: 'La campagne démarre avec un briefing et un débrief chaque jour.' },
-  { title: 'Résultats', text: 'Vous recevez les chiffres de la campagne et nous ajustons avec vous.' },
+  { title: 'Cadrage', text: 'Vos objectifs, votre public, vos éléments de langage et vos lignes rouges.' },
+  { title: 'Formation', text: 'L’équipe étudie votre cause ou votre offre, puis s’exerce en mises en situation.' },
+  { title: 'Terrain', text: 'Briefing et débriefing chaque jour, écoutes régulières de chaque recruteur.' },
+  { title: 'Reporting', text: 'Chaque lundi, les résultats détaillés par recruteur et les ajustements proposés.' },
+];
+
+export const report = [
+  { title: 'Zones et volumes', text: 'Les communes et les rues travaillées, le nombre de dossiers saisis.' },
+  { title: 'Qualité par recruteur', text: 'Les écoutes notées et les écarts constatés, personne par personne.' },
+  { title: 'Actions engagées', text: 'Les accompagnements en cours et les ajustements proposés pour la semaine.' },
 ];
 
 export const complaints = [
   { title: 'Réception', text: 'Un interlocuteur unique reçoit la remarque.' },
   { title: 'Vérification', text: 'Nous contrôlons les faits : le lieu, l’heure, le dossier.' },
-  { title: 'Entretien', text: 'Nous parlons avec le recruteur concerné.' },
+  { title: 'Entretien', text: 'Nous recevons le recruteur concerné.' },
   { title: 'Compte rendu', text: 'Vous recevez une réponse écrite sous 24 à 48 heures.' },
 ];
 
-/** `at` = position sur la journée 13 h 30 → 20 h, en %. */
 export const day = [
-  { at: 0, time: '13 h 30', title: 'Briefing', text: 'Le secteur du jour, les messages clés, les points d’attention.' },
-  { at: 7.7, time: '14 h', title: 'Premières portes', text: 'Arrivée sur la zone. La première est la plus dure, puis le rythme vient.' },
-  { at: 53.8, time: '17 h', title: 'Pause ensemble', text: 'On partage ce qui a marché et ce qui n’a pas marché.' },
-  { at: 69.2, time: '18 h', title: 'Reprise', text: 'Les gens rentrent du travail et prennent le temps d’échanger.' },
-  { at: 100, time: '20 h', title: 'Débrief', text: 'Chaque dossier est relu, chaque question est remontée.' },
+  { time: '13 h 30', title: 'Briefing', text: 'Secteur du jour, messages clés et points de vigilance.' },
+  { time: '14 h', title: 'Début de mission', text: 'Arrivée sur le secteur et premiers échanges avec les habitants.' },
+  { time: '17 h', title: 'Pause d’équipe', text: 'Point intermédiaire avec l’encadrant.' },
+  { time: '18 h', title: 'Reprise', text: 'Les habitants sont plus disponibles en début de soirée.' },
+  { time: '20 h', title: 'Débriefing', text: 'Relecture des dossiers et remontée des questions.' },
 ];
 
 export const greetings = [
@@ -63,3 +73,10 @@ export const greetings = [
   { hello: 'Olá', lang: 'Portugais', code: 'pt' },
   { hello: 'Hello', lang: 'Anglais', code: 'en' },
 ];
+
+export const zones = [
+  { id: 'lu', name: 'Luxembourg', state: 'Terrain principal', text: 'Nos équipes y travaillent en français, allemand, luxembourgeois, anglais et portugais.' },
+  { id: 'prov', name: 'Province de Luxembourg', state: 'Zone de déploiement', text: 'Arlon, Bastogne et les communes frontalières, dont de nombreux habitants travaillent au Grand-Duché.' },
+  { id: 'de', name: 'Communauté germanophone', state: 'Zone de déploiement', text: 'Eupen, Saint-Vith et leurs communes, en allemand et en français.' },
+  { id: 'wal', name: 'Reste de la Wallonie', state: 'Zone de déploiement', text: 'Namur, Liège, Mons et leurs régions, en français.' },
+] as const;

@@ -1,6 +1,5 @@
 import { Closing, Page, Track } from '@/components/Sections';
-import Places from '@/components/Places';
-import { audiences, complaints, steps } from '@/lib/site';
+import { audiences, complaints, report } from '@/lib/site';
 
 export const metadata = {
   title: 'Services | Engage',
@@ -10,25 +9,27 @@ export const metadata = {
 export default function ServicesPage() {
   return (
     <Page current="/services" title="Des équipes formées à votre message" intro="Porte-à-porte, événements, rue ou visite de commerces : nous choisissons l’approche selon le public que vous voulez rencontrer.">
-      <section className="band">
+      <section className="band first">
         <div className="wrap offers">
           {audiences.map((a) => (
-            <article key={a.title}>
+            <article key={a.title} data-in>
               <div><h2>{a.title}</h2><p>{a.text}</p></div>
               <ul>{a.offers.map((o) => <li key={o}>{o}</li>)}</ul>
             </article>
           ))}
         </div>
       </section>
-      <Places />
-      <section className="band steps">
-        <div className="wrap"><h2>Comment se déroule une campagne</h2><Track items={steps} /></div>
+      <section className="band soft">
+        <div className="wrap">
+          <h2 data-in>Votre rapport, chaque lundi</h2>
+          <ul className="trio">{report.map((r) => <li key={r.title} className="card" data-in><h3>{r.title}</h3><p>{r.text}</p></li>)}</ul>
+        </div>
       </section>
       <section className="band">
         <div className="wrap">
           <div className="lead">
-            <h2>Et si quelqu’un se plaint ?</h2>
-            <p>Aucune équipe n’est à l’abri d’un malentendu. La différence se fait dans la réponse, et chaque heure compte.</p>
+            <h2 data-in>Le traitement d’une plainte</h2>
+            <p data-in>Aucune équipe n’est à l’abri d’un malentendu. La différence se fait dans la réponse, et chaque heure compte.</p>
           </div>
           <Track items={complaints} />
         </div>
